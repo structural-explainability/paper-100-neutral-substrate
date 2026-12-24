@@ -152,17 +152,22 @@ Follow these steps exactly when creating a new release.
 
 1.1. CITATION.cff: update version and date-released
 1.2. CHANGELOG.md: add section, move unreleased entries, update links
+1.3. If update, including the arXiv Comments summary in CHANGELOG.md.
 
 ### Task 2. Set up and Validate
 
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
+
 ```shell
-# Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools autoupdate --pin=all --write .github/workflows
-
-# Audit the resulting GitHub configuration for security findings.
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
-# some suppressed is still okay
+```
 
+```shell
 # Validate.
 uvx cffconvert --validate
 uvx se-manifest-schema validate-manifest --strict
@@ -194,9 +199,9 @@ Verify that all required GitHub Actions complete successfully.
 
 1. As Needed: Run the **Prepare arXiv Source** workflow manually.
 2. As Needed: Download `arxiv-source.zip` and the compiled PDF artifact; check the PDF.
-3. Replace the existing arXiv submission with the new source.
-4. Update the arXiv abstract field to match the paper's abstract.
-5. Summarize the change in the arXiv Comments field.
+3. Submit as new or replace existing arXiv submission with the new source.
+4. Set/update the arXiv abstract field to match the paper's abstract.
+5. Add num pages (and summarize the change if updated) in the arXiv Comments field.
 
 Verify the updated arxiv step BEFORE tagging.
 
@@ -212,8 +217,8 @@ git push origin vX.Y.Z
 ## Only As Needed (delete a tag)
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links
