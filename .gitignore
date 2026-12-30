@@ -20,6 +20,8 @@ PRIVATE-NOTES.md
 REVIEWER_COMMENTS.md
 REVIEWER_RESPONSE.md
 contract.tex
+refs/
+references/
 
 # WHY: Temporary and swap files are machine-local noise and create meaningless diffs.
 *.swo
